@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4: enable class-based dark mode ─────────────────────────── */
+@variant dark (&:where(.dark, .dark *));
+
+/* ─── Base reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #fafafa;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body { background: #0a0b0f; }
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border: none;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+.dark ::-webkit-scrollbar-thumb { background: #374151; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* ─── Gradient text ──────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #f97316 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Card hover lift ────────────────────────────────────────────────────── */
+.card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+.dark .card-hover:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+
+/* ─── Glass ──────────────────────────────────────────────────────────────── */
+.glass { background: rgba(255,255,255,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.dark .glass { background: rgba(15,17,26,0.82); }
+
+/* ─── Typing indicator bounce delays ────────────────────────────────────── */
+.bounce-1 { animation-delay: 0ms; }
+.bounce-2 { animation-delay: 160ms; }
+.bounce-3 { animation-delay: 320ms; }
+
+/* ─── Mic pulse ring ─────────────────────────────────────────────────────── */
+@keyframes ping-slow {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.mic-ring { animation: ping-slow 1.2s ease-out infinite; }
+
+/* ─── Streak flicker ─────────────────────────────────────────────────────── */
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1)    rotate(-1deg); }
+  50%       { transform: scaleY(1.06) rotate(1deg); }
+}
+.flicker { animation: flicker 0.8s ease-in-out infinite; }
+
+/* ─── Fade-in-up (page entry) ────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ─── Staggered children ─────────────────────────────────────────────────── */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.40s; }
+
+/* ─── Message slide-in ───────────────────────────────────────────────────── */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.msg-user { animation: slideInRight 0.3s cubic-bezier(0.22,1,0.36,1) both; }
+.msg-ai   { animation: slideInLeft  0.3s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ─── Scale-in (modals, dropdowns) ──────────────────────────────────────── */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+.animate-scale-in { animation: scaleIn 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ─── Shimmer (loading skeleton) ────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+.dark .shimmer {
+  background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+  background-size: 800px 100%;
+}
+
+/* ─── Float (hero decoration) ───────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+.animate-float { animation: float 3.5s ease-in-out infinite; }
+
+/* ─── Glow pulse (CTA button) ───────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); }
+  50%       { box-shadow: 0 0 20px 6px rgba(249,115,22,0.35); }
+}
+.animate-glow { animation: glowPulse 2.5s ease-in-out infinite; }
+
+/* ─── Theme transition on all elements ──────────────────────────────────── */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease !important;
+}
